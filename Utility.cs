@@ -521,7 +521,7 @@ namespace MatchZy
 
                     // A player controller still exists after a player disconnects
                     // Hence checking whether the player is actually in the server or not
-                    if (player.Connected != PlayerConnectedState.PlayerConnected) continue;
+                    if (player.Connected != PlayerConnectedState.Connected) continue;
 
                     if (player.UserId.HasValue)
                     {
@@ -805,6 +805,7 @@ namespace MatchZy
             // Hence returning from here until we find a proper solution
             return;
 
+            #pragma warning disable CS0162
             if (readyAvailable && !matchStarted)
             {
                 foreach (var key in playerData.Keys)
@@ -835,6 +836,7 @@ namespace MatchZy
                     Server.PrintToChatAll($"PlayerName: {playerData[key].PlayerName} Clan: {playerData[key].Clan}");
                 }
             }
+            #pragma warning restore CS0162
         }
 
         private void HandleMatchEnd()

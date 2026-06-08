@@ -28,6 +28,8 @@ namespace MatchZy
 
         public FakeConVar<bool> stopCommandNoDamage = new("matchzy_stop_command_no_damage", "Whether the stop command becomes unavailable if a player damages a player from the opposing team.", false);
 
+        public FakeConVar<bool> pracDisableMagazineDrop = new("matchzy_prac_disable_magazine_drop", "Whether to disable magazine-based ammo discard on reload in practice mode (CS2 March 2026+ reload system). Default: true", true);
+
         public FakeConVar<string> matchStartMessage = new("matchzy_match_start_message", "Message to show when the match starts. Use $$$ to break message into multiple lines. Set to \"\" to disable.", "");
 
         [ConsoleCommand("matchzy_whitelist_enabled_default", "Whether Whitelist is enabled by default or not. Default value: false")]
